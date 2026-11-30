@@ -7,9 +7,9 @@ import {
 } from 'vue-recaptcha-v3'
 import { RuntimeConfig } from 'nuxt/schema'
 import Swal from 'sweetalert2'
+import { useNuxtApp } from '#app'
 import Privacy from './Privacy.vue'
 import Terms from './Terms.vue'
-import { useNuxtApp } from '#app'
 
 const config: RuntimeConfig = useRuntimeConfig()
 
@@ -23,7 +23,7 @@ vueApp.use(VueReCaptcha, {
 })
 
 const contactForm: Ref = ref({
-  contactType: '',
+  contactType: null,
   email: '',
   firstName: '',
   lastName: '',
@@ -135,12 +135,13 @@ const inputFields: any = [
   },
 ]
 
+const contactFormEl: Ref = ref(null)
 const isContactFormValid: Ref<boolean> = ref(false)
 const privacy: Ref<boolean> = ref(false)
 const terms: Ref<boolean> = ref(false)
 
 const onReset = () => {
-  contactForm.value?.reset()
+  contactFormEl.value?.reset()
 }
 
 async function onSubmit(): Promise<void> {
@@ -199,7 +200,7 @@ useHead({
                 class="elevation-24"
                 v-bind="props"
               >
-                <v-form ref="contactForm" v-model="isContactFormValid">
+                <v-form ref="contactFormEl" v-model="isContactFormValid">
                   <v-container>
                     <h1 class="my-12 text-center">Contact</h1>
                     <v-text-field
@@ -394,6 +395,10 @@ useHead({
 
 .v-text-field {
   padding-bottom: 1rem;
+}
+
+:deep(a) {
+  color: #00e;
 }
 :deep() {
   .v-field__outline__start {

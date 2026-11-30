@@ -13,6 +13,20 @@ p {
   text-align: justify;
 }
 
+// Vuetify 4 puts .text-center in a cascade layer, so the unlayered
+// paragraph rule above would win. Keep centered copy centered.
+.text-center {
+  text-align: center;
+}
+
+// Vuetify 3 buttons inherited font and sized from --v-btn-size.
+// Those declarations are layered in Vuetify 4, so `button` above
+// (and the root font size) win. Restore the old metrics.
+.v-btn {
+  font-family: inherit;
+  font-size: var(--v-btn-size, inherit);
+}
+
 h1,
 h2,
 h3,
