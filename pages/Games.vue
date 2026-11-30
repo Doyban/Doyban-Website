@@ -37,7 +37,7 @@ const games = [
       {
         filename: 'AppleAppStoreButton',
         title: 'Apple App Store',
-        url: 'https://apps.apple.com/app/flyyingplane/id6470124867', // TODO: Replace when published.
+        url: 'https://apps.apple.com/us/app/galacticshooter/id6756574656',
       },
       {
         filename: 'GooglePlayStoreButton',
