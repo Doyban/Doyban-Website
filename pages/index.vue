@@ -242,7 +242,9 @@ useHead({
           <v-card-title class="text-center">
             <h3>{{ point.title }}</h3>
           </v-card-title>
-          <v-card-text class="text-center" v-html="point.description" />
+          <v-card-text class="text-center">
+            <span v-html="point.description" />
+          </v-card-text>
         </v-card>
       </v-col>
     </v-row>

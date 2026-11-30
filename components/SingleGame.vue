@@ -6,12 +6,13 @@ import StoreUrls from '~/interfaces/StoreUrls'
 interface Props {
   description: string
   galleryPictures: GalleryPicture
-  selectedItem: boolean
   storeUrls: StoreUrls
   title: string
   url: string | undefined
 }
 const props = defineProps<Props>()
+
+const selectedItem = ref<GalleryPicture | null>(null)
 
 const storeButtons: StoreButton[] = [
   {

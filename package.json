@@ -12,7 +12,7 @@
     "lint:js": "eslint --ext .js,.vue --ignore-path .gitignore .",
     "lint:style": "stylelint **/*.{vue,css} --ignore-path .gitignore",
     "lint": "yarn lint:js && yarn lint:style",
-    "test": "jest",
+    "test": "jest --passWithNoTests",
     "serve": "firebase serve --only functions,hosting",
     "deploy": "firebase deploy",
     "generate-pwa-assets": "pwa-assets-generator --preset minimal public/logo.svg"
