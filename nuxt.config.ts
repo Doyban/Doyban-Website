@@ -1,3 +1,5 @@
+import { rmSync } from 'node:fs'
+import { join } from 'node:path'
 import vuetify from 'vite-plugin-vuetify'
 
 // PWA Config
@@ -7,6 +9,20 @@ const title: string = 'Doyban | The World of Digital Gameplay.'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  hooks: {
+    'nitro:init'(nitro) {
+      nitro.hooks.hook('compiled', () => {
+        // The tracer keeps only the ESM files the server imports. That partial
+        // package shadows Yarn's complete firebase-functions, and the CLI
+        // require()s the missing CJS entry while discovering functions.
+        rmSync(join(nitro.options.output.serverDir, 'node_modules/firebase-functions'), {
+          force: true,
+          recursive: true,
+        })
+      })
+    },
+  },
+
   // Global SEO and Meta config (https://nuxt.com/docs/getting-started/seo-meta)
   app: {
     head: {
