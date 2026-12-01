@@ -71,4 +71,4 @@ jobs:
         run: yarn build
 
       - name: Deploy
-        run: firebase deploy --non-interactive
+        run: firebase deploy --non-interactive --force
