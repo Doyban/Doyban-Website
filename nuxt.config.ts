@@ -384,7 +384,7 @@ export default defineNuxtConfig({
     },
     firebase: {
       gen: 2,
-      nodeVersion: '18',
+      nodeVersion: '22',
     },
     preset: 'firebase',
     prerender: {
